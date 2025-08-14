@@ -1,0 +1,10 @@
+2025-08-06 00:01:38 [ERROR] rabbit_consumer.py: RabbitMQ connection test failed: [Errno 11001] getaddrinfo failed
+2025-08-06 11:46:38 [ERROR] rabbit_consumer.py: RabbitMQ connection test failed: [Errno 11001] getaddrinfo failed
+2025-08-14 14:48:38 [ERROR] rabbit_consumer.py: RabbitMQ connection test failed: [Errno 11001] getaddrinfo failed
+2025-08-14 14:49:12 [ERROR] rabbit_consumer.py: RabbitMQ connection test failed: [Errno 11001] getaddrinfo failed
+2025-08-14 17:20:22 [ERROR] rabbit_consumer.py: Error in on_message:
+Traceback (most recent call last):
+  File "C:\Users\AkashKumar\Desktop\dev\youtube\transcoder_service\rabbit_consumer.py", line 79, in on_message
+    result = await transcode_video(source_path=source_path)
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: transcode_video() got an unexpected keyword argument 'source_path'

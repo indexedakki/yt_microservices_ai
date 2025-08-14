@@ -1,0 +1,118 @@
+services:
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  # redis_yt:
+  #   image: redis:7-alpine
+  #   container_name: redis_yt
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+  db:
+    image: mysql:8.0
+    container_name: my-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: secret123
+      MYSQL_DATABASE: mydb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: appsecret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+  auth:
+    build:
+      context: ./auth_service
+      dockerfile: Dockerfile
+    image: youtube-auth
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      REDIS_HOST: redis_yt
+      REDIS_PORT: 6379
+    ports:
+      - "8001:8001"
+
+  upload:
+    build:
+      context: ./upload_service
+      dockerfile: Dockerfile
+    image: youtube-upload
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      REDIS_HOST: redis_yt
+      REDIS_PORT: 6379
+    ports:
+      - "8002:8002"
+
+  transcoder:
+    build:
+      context: ./transcoder_service
+      dockerfile: Dockerfile
+    image: youtube-transcoder
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      REDIS_HOST: redis_yt
+      REDIS_PORT: 6379
+      PYTHONUNBUFFERED: 1
+    init: true
+    ports:
+      - "8003:8003"
+
+  metadata:
+    build:
+      context: ./metadata_service
+      dockerfile: Dockerfile
+    image: youtube-metadata
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      REDIS_HOST: redis_yt
+      REDIS_PORT: 6379
+      PYTHONUNBUFFERED: 1
+    ports:
+      - "8004:8004"
+  # test:
+  #   build:
+  #     context: ./test_Service
+  #     dockerfile: Dockerfile
+  #   image: youtube-test
+  #   environment:
+  #     - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+  #     - PYTHONUNBUFFERED=1
+  #   ports:
+  #     - "8005:8005"
+  #   # Ensure proper signal handling
+  #   init: true
+
+volumes:
+  redis_data:
+  mysql_data:
