@@ -21,6 +21,7 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login")
 
 app = FastAPI(title="Auth Service")
+# app = FastAPI(root_path="/auth")
 
 app.add_middleware(
     CORSMiddleware,

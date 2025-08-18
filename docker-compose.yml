@@ -1,5 +1,4 @@
 services:
-
   rabbitmq:
     image: rabbitmq:3-management
     ports:
@@ -13,6 +12,33 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+  nginx:
+    image: nginx:stable
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - db
+      - auth
+      - upload
+      - transcoder
+      - metadata
+    networks: [mynet]
+  # nginx-proxy-manager:
+  #   image: jc21/nginx-proxy-manager:latest
+  #   restart: unless-stopped
+  #   depends_on:
+  #     - db
+  #   ports:
+  #     # - "80:80"     # HTTP
+  #     - "81:81"     # NPM admin UI
+  #     - "443:443"   # HTTPS
+  #   volumes:
+  #     - ./data/npm-data:/data
+  #     - ./data/letsencrypt:/etc/letsencrypt
+  #   networks:
+  #     - mynet
   # redis_yt:
   #   image: redis:7-alpine
   #   container_name: redis_yt
@@ -27,7 +53,7 @@ services:
   #     retries: 5
   db:
     image: mysql:8.0
-    container_name: my-mysql
+    container_name: db
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: secret123
@@ -38,6 +64,7 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    networks: [mynet]  
   auth:
     build:
       context: ./auth_service
@@ -52,7 +79,8 @@ services:
       REDIS_PORT: 6379
     ports:
       - "8001:8001"
-
+    networks: [mynet]
+    expose: ["8000"]
   upload:
     build:
       context: ./upload_service
@@ -67,7 +95,8 @@ services:
       REDIS_PORT: 6379
     ports:
       - "8002:8002"
-
+    networks: [mynet]
+    expose: ["8000"]
   transcoder:
     build:
       context: ./transcoder_service
@@ -84,7 +113,8 @@ services:
     init: true
     ports:
       - "8003:8003"
-
+    networks: [mynet]
+    expose: ["8000"]
   metadata:
     build:
       context: ./metadata_service
@@ -100,6 +130,25 @@ services:
       PYTHONUNBUFFERED: 1
     ports:
       - "8004:8004"
+    networks: [mynet]
+    expose: ["8000"]
+  streaming:
+    build:
+      context: ./streaming_service
+      dockerfile: Dockerfile
+    image: youtube-streaming
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      REDIS_HOST: redis_yt
+      REDIS_PORT: 6379
+      PYTHONUNBUFFERED: 1
+    ports:
+      - "8005:8005"
+    networks: [mynet]
+    expose: ["8000"]
   # test:
   #   build:
   #     context: ./test_Service
@@ -112,7 +161,9 @@ services:
   #     - "8005:8005"
   #   # Ensure proper signal handling
   #   init: true
-
+networks:
+  mynet:
+    driver: bridge
 volumes:
   redis_data:
   mysql_data:
