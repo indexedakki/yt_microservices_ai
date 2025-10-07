@@ -50,3 +50,22 @@
 [parameters: {'id': 'd6f8a9f2-3c4e-4f97-9b38-62e13442b9a7', 'username': 'akkibing', 'email': 'akkibing@dracrys.com', 'phone': '00045669', 'password_hash': b'$2b$12$EL76LLZ/z0mtQRsWbRMt7OKEZPw2wH9uBAxvFPHwIAvtXq5MQybrG', 'is_active': 1, 'is_superuser': 0, 'created_at': datetime.datetime(2025, 8, 13, 9, 15, 27, tzinfo=TzInfo(UTC)), 'updated_at': datetime.datetime(2025, 8, 13, 9, 15, 27, tzinfo=TzInfo(UTC)), 'last_login': datetime.datetime(2025, 8, 13, 11, 45, tzinfo=TzInfo(UTC)), 'email_verified': 1, 'email_verified_at': datetime.datetime(2025, 8, 13, 9, 30, tzinfo=TzInfo(UTC)), 'first_name': 'Akash', 'last_name': 'Kumar', 'avatar_url': 'https://example.com/avatars/johndoe.png'}]
 (Background on this error at: https://sqlalche.me/e/20/gkpj)
 2025-08-14 15:26:16 [INFO] crud.py: User created successfully with email: akkibing@dracrys.com
+2025-09-01 23:38:57 [WARNING] crud.py: User not found with email: admin@example.com
+2025-09-01 23:39:35 [WARNING] crud.py: User not found with email: admin@example.com
+2025-09-02 00:42:29 [WARNING] crud.py: User not found with email: admin@example.com
+2025-09-03 11:39:20 [ERROR] crud.py: Error creating user: 'AuthManager' object has no attribute 'hash_password'
+2025-09-03 11:42:59 [ERROR] crud.py: Error creating user: 'AuthManager' object has no attribute 'hash_password'
+2025-09-03 11:43:20 [ERROR] crud.py: Error creating user: 'AuthManager' object has no attribute 'hash_password'
+2025-09-03 11:46:18 [ERROR] crud.py: Error creating user: 'AuthManager' object has no attribute 'hash_password'
+2025-09-03 11:46:21 [ERROR] crud.py: Error creating user: 'AuthManager' object has no attribute 'hash_password'
+2025-09-03 11:48:24 [ERROR] crud.py: Error creating user: 'AuthManager' object has no attribute 'hash_password'
+2025-09-03 11:49:57 [ERROR] crud.py: Error creating user: 'AuthManager' object has no attribute 'hash_password'
+2025-09-03 11:50:36 [INFO] crud.py: User created successfully with email: peter@louis
+2025-09-03 14:10:39 [ERROR] crud.py: Error creating user: unsupported operand type(s) for +=: 'ModelPrivateAttr' and 'int'
+2025-09-03 14:12:01 [ERROR] crud.py: Error creating user: unsupported operand type(s) for +=: 'ModelPrivateAttr' and 'int'
+2025-09-03 14:12:09 [ERROR] crud.py: Error creating user: unsupported operand type(s) for +=: 'ModelPrivateAttr' and 'int'
+2025-09-03 14:12:16 [ERROR] crud.py: Error creating user: unsupported operand type(s) for +=: 'ModelPrivateAttr' and 'int'
+2025-09-03 14:12:32 [ERROR] crud.py: Error creating user: unsupported operand type(s) for +=: 'ModelPrivateAttr' and 'int'
+2025-09-03 14:13:56 [ERROR] crud.py: Error creating user: unsupported operand type(s) for +=: 'ModelPrivateAttr' and 'int'
+2025-09-03 14:14:29 [ERROR] crud.py: Error creating user: unsupported operand type(s) for +=: 'ModelPrivateAttr' and 'int'
+2025-09-03 14:16:01 [INFO] crud.py: User created successfully with email: string

@@ -2,7 +2,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from typing import Generator
-DATABASE_URL = "mysql+pymysql://appuser:appsecret@db:3306/mydb"
+DATABASE_URL = "mysql+pymysql://appuser:appsecret@localhost:3306/mydb"
 
 engine = create_engine(DATABASE_URL, echo=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
